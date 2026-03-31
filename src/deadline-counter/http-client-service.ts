@@ -11,11 +11,11 @@ export class HttpClientService {
 
   getDeadline(): Observable<DeadLine> {
     let response;
-    response = new Observable<DeadLine>(subscriber => {
-      subscriber.next( { secondsLeft: Date.now()+30*1000 } );
-      subscriber.complete();
-    })
-    // response = this.http.get<DeadLine>(`${this.API_URL}/api/deadline`);
+    // response = new Observable<DeadLine>(subscriber => {
+    //   subscriber.next( { secondsLeft: Date.now()+30*1000 } );
+    //   subscriber.complete();
+    // })
+    response = this.http.get<DeadLine>(`${this.API_URL}/api/deadline`);
     return response;
   }
 }
